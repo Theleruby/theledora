@@ -83,6 +83,19 @@ echo ""
 EOL
 chmod +x /usr/bin/upstream-image-id
 #--
+if [ "$UPSTREAM_IMAGE_ID" == *nvidia* ]; then
+cat >/usr/bin/get-nvidia-driver-version <<EOL
+#!/bin/bash
+echo "NVIDIA Driver Version:"
+modinfo -F version nvidia 2>/dev/null || echo "Not loaded"
+echo ""
+EOL
+chmod +x /usr/bin/get-nvidia-driver-version
+DRIVER_FILE="/usr/bin/get-nvidia-driver-version;"
+else
+DRIVER_FILE=""
+fi
+#--
 rm -f /etc/xdg/kcm-about-distrorc
 cat >/etc/xdg/kcm-about-distrorc << EOL
 [General]
@@ -91,7 +104,7 @@ LogoPath=/usr/share/ublue-os/theledora/theledora-box.png
 Website=https://www.theledora.org
 Version=${MATRIX_FEDORA_VERSION}.${BUILD_DATE}.${BUILD_RUN_NUMBER}
 Variant=${MATRIX_VARIANT}-${MATRIX_TAG}
-ExtraSoftwareData=/usr/bin/upstream-image-id
+ExtraSoftwareData=${DRIVER_FILE}/usr/bin/upstream-image-id
 EOL
 #--
 fi
