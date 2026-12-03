@@ -83,7 +83,7 @@ echo ""
 EOL
 chmod +x /usr/bin/upstream-image-id
 #--
-if [ "$UPSTREAM_IMAGE_ID" == *nvidia* ]; then
+if [[ "$UPSTREAM_IMAGE_ID" == *nvidia* ]]; then
 cat >/usr/bin/get-nvidia-driver-version <<EOL
 #!/bin/bash
 echo "NVIDIA Driver Version:"
