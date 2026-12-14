@@ -313,11 +313,11 @@ dnf5 install -y yt-dlp
 dnf5 install -y zerotier-one
 
 # libreoffice
-if [ "$MATRIX_FEDORA_EDITION" == "kinoite" ]; then
-  dnf5 install -y libreoffice libreoffice-kf6 libreoffice-help-en
-else
-  dnf5 install -y libreoffice libreoffice-gtk3 libreoffice-help-en
-fi
+#if [ "$MATRIX_FEDORA_EDITION" == "kinoite" ]; then
+#  dnf5 install -y libreoffice libreoffice-kf6 libreoffice-help-en
+#else
+#  dnf5 install -y libreoffice libreoffice-gtk3 libreoffice-help-en
+#fi
 
 # nextcloud office
 tee /etc/yum.repos.d/nextcloud-office.repo > /dev/null << 'EOF'

@@ -92,7 +92,7 @@ Image editing:
 Productivity:
 * Discord (both stable and PTB versions)
 * Multiple web browsers (Chrome, Firefox)
-* LibreOffice
+* Nextcloud Office
 
 KDE:
 * Dolphin file manager
