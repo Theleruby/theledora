@@ -319,6 +319,10 @@ else
   dnf5 install -y libreoffice libreoffice-gtk3 libreoffice-help-en
 fi
 
+# onlyoffice non russian edition
+download_and_verify https://stuff.theleruby.com/rpm/euro-office-euro-office-9.3.8-0.x86_64.rpm /tmp/euro-office-euro-office-9.3.8-0.x86_64.rpm 5d22da15baee9682c5e0c8032bd5f5381d886f605585b26a9dbd15bad70cf165
+dnf5 install -y /tmp/euro-office-euro-office-9.3.8-0.x86_64.rpm
+
 # discord
 dnf5 install -y https://discord.com/api/download?platform=linux\&format=rpm
 dnf5 install -y https://discord.com/api/download/ptb?platform=linux\&format=rpm
