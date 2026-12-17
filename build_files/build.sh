@@ -22,6 +22,10 @@ download_and_verify() {
 # apply branding
 #======================================
 
+# disable countme
+sudo mkdir -p /etc/dnf/repos.override.d
+echo -e "[*]\ncountme=0" | sudo tee /etc/dnf/repos.override.d/99-disable-countme.repo
+
 # main branding files
 mkdir -p /usr/share/ublue-os/theledora/
 cp /ctx/theledora/* /usr/share/ublue-os/theledora/
@@ -265,6 +269,9 @@ EOL
 
 # make sure all the fedora repo definitions are installed as bazzite doesn't include these
 dnf5 install -y fedora-workstation-repositories
+cat >/usr/lib/tmpfiles.d/fedora-third-party.conf << EOL
+d /var/lib/fedora-third-party 0755 root root - -
+EOL
 
 # make sure rpmfusion is enabled
 dnf5 install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-${MATRIX_FEDORA_VERSION}.noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-${MATRIX_FEDORA_VERSION}.noarch.rpm
@@ -294,6 +301,10 @@ if [ "$MATRIX_FEDORA_EDITION" == "kinoite" ]; then
   dnf5 install -y kpat kmahjongg kiriki kreversi kblocks kmines ksudoku kapman kbounce knights palapeli
   rm -f /usr/share/applications/gcdmaster.desktop
 fi
+mv /var/lib/games/gnuchess /usr/share/games/gnuchess
+cat >/usr/lib/tmpfiles.d/gnuchess.conf << EOL
+L+ /var/lib/games/gnuchess - - - - /usr/share/games/gnuchess
+EOL
 
 # easyeffects
 dnf5 install -y easyeffects calf lv2 lv2-calf-plugins lv2-mdala-plugins lv2-zam-plugins lsp-plugins-lv2
@@ -338,6 +349,12 @@ dnf5 install -y yt-dlp
 
 # zerotier
 dnf5 install -y zerotier-one
+cat >/usr/lib/tmpfiles.d/zerotier-one.conf << EOL
+d /var/lib/zerotier-one 0755 root root - -
+L+ /var/lib/zerotier-one/zerotier-cli - - - - ../../../usr/sbin/zerotier-one
+L+ /var/lib/zerotier-one/zerotier-idtool - - - - ../../../usr/sbin/zerotier-one
+L+ /var/lib/zerotier-one/zerotier-one - - - - ../../../usr/sbin/zerotier-one
+EOL
 
 # libreoffice
 #if [ "$MATRIX_FEDORA_EDITION" == "kinoite" ]; then
@@ -391,6 +408,7 @@ dnf5 copr -y disable birkch/QDiskInfo
 dnf5 install -y cabextract fontconfig
 dnf5 install -y gnu-free-fonts-common gnu-free-sans-fonts lpf-cleartype-fonts lpf-mscore-fonts lpf-mscore-tahoma-fonts
 rm /usr/share/applications/lpf*.desktop
+rm -rf /var/lib/lpf
 
 # java (jdk8 required for minecraft 1.7.10, also install latest)
 dnf5 install -y zulu-fx-8
@@ -486,6 +504,9 @@ if [ "$MATRIX_TYPE" == "desktop" ]; then
 fi
 
 dnf5 clean all
+
+# enable countme again
+rm /etc/dnf/repos.override.d/99-disable-countme.repo
 
 # rebuild initramfs
 KERNEL_SUFFIX=""
