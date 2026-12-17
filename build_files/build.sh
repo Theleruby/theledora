@@ -237,12 +237,30 @@ echo "kernel.kexec_load_disabled = 1" > /usr/lib/sysctl.d/99-disable-kexec.conf
 mkdir -p /var/opt
 
 # add nexus repo
+cat >/etc/pki/rpm-gpg/RPM-GPG-KEY-rdennington << EOL
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEayPkdhYJKwYBBAHaRw8BAQdAk9H2hp4gP/gvJAl4ZVrAabyqQSJeBqpLRJo3
+zUP8YHS0JVJ1YnkgRGVubmluZ3RvbiA8dGhlbGVydWJ5QGdtYWlsLmNvbT6ImQQT
+FgoAQRYhBCQtzuqFUkNqwMGCFbcWm/pgHh2xBQJrI+R2AhsDBQkFo5qABQsJCAcC
+AiICBhUKCQgLAgQWAgMBAh4HAheAAAoJELcWm/pgHh2xkkQA+wXQjSv5jJQkAfqt
+rqe3saEtNOu5EnIbct/+b996g71bAP0TiQFhLAEi7kQXO1Mm5cz0U/zXSfSsb58D
+BUgxex+SCbg4BGsj5HYSCisGAQQBl1UBBQEBB0A06GYrbIE/GbWfUgaEeaWk3Fnk
+5RKoWMEyyKs3NLOnbQMBCAeIfgQYFgoAJhYhBCQtzuqFUkNqwMGCFbcWm/pgHh2x
+BQJrI+R2AhsMBQkFo5qAAAoJELcWm/pgHh2xMngBALkFflLMy3fWyjufCcF2+Qed
+AFcIxc76wYjRCTPySuNAAP4hQPBpk2pE+Z1GALb9d/8MfzyyzVbyO6j8fD+mz2ci
+AA==
+=d8Tq
+-----END PGP PUBLIC KEY BLOCK-----
+EOL
 cat >/etc/yum.repos.d/theleruby-nexus.repo << EOL
 [theleruby-nexus]
 name=Theleruby Nexus f${MATRIX_FEDORA_VERSION}
 baseurl=https://nexus.theleruby.com/repository/f${MATRIX_FEDORA_VERSION}/
 enabled=1
-gpgcheck=0
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-rdennington
+repo_gpgcheck=0
 EOL
 
 # make sure all the fedora repo definitions are installed as bazzite doesn't include these
