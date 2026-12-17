@@ -373,8 +373,7 @@ dnf5 install -y avidemux
 dnf5 install -y musescore
 
 # deno
-download_and_verify https://stuff.theleruby.com/bin/deno-2.9.8.bin /usr/bin/deno 368bca08999e02c6911b8f248167b582276b1f547db5712b6e736d7eda1dbda7
-chmod +x /usr/bin/deno
+dnf5 install -y deno
 
 # krusader
 dnf5 install -y krusader
