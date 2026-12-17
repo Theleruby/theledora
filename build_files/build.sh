@@ -23,8 +23,8 @@ download_and_verify() {
 #======================================
 
 # disable countme
-sudo mkdir -p /etc/dnf/repos.override.d
-echo -e "[*]\ncountme=0" | sudo tee /etc/dnf/repos.override.d/99-disable-countme.repo
+mkdir -p /etc/dnf/repos.override.d
+echo -e "[*]\ncountme=0" | tee /etc/dnf/repos.override.d/99-disable-countme.repo
 
 # main branding files
 mkdir -p /usr/share/ublue-os/theledora/
