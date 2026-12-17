@@ -324,8 +324,8 @@ dnf5 install -y libldm
 # python
 dnf5 install -y python3-devel
 
-# pyside6 needed for new wip update tray icon
-dnf5 install -y python3-pyside6
+# pyside6 and kstatusnotifieritem needed for new wip update tray icon
+dnf5 install -y python3-pyside6 python3-kf6-kstatusnotifieritem
 
 # chrome
 dnf5 config-manager setopt google-chrome.enabled=1
