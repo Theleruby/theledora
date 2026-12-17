@@ -236,6 +236,15 @@ echo "kernel.kexec_load_disabled = 1" > /usr/lib/sysctl.d/99-disable-kexec.conf
 # make sure /var/opt directory exists so we can install stuff into it
 mkdir -p /var/opt
 
+# add nexus repo
+cat >/etc/yum.repos.d/theleruby-nexus.repo << EOL
+[theleruby-nexus]
+name=Theleruby Nexus f${MATRIX_FEDORA_VERSION}
+baseurl=https://nexus.theleruby.com/repository/f${MATRIX_FEDORA_VERSION}/
+enabled=1
+gpgcheck=0
+EOL
+
 # make sure all the fedora repo definitions are installed as bazzite doesn't include these
 dnf5 install -y fedora-workstation-repositories
 
