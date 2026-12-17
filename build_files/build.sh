@@ -349,11 +349,14 @@ dnf5 install -y yt-dlp
 
 # zerotier
 dnf5 install -y zerotier-one
+mkdir -p /usr/share/zerotier-one
+mv /var/lib/zerotier-one/zerotier-one.te /usr/share/zerotier-one/zerotier-one.te
 cat >/usr/lib/tmpfiles.d/zerotier-one.conf << EOL
 d /var/lib/zerotier-one 0755 root root - -
 L+ /var/lib/zerotier-one/zerotier-cli - - - - ../../../usr/sbin/zerotier-one
 L+ /var/lib/zerotier-one/zerotier-idtool - - - - ../../../usr/sbin/zerotier-one
 L+ /var/lib/zerotier-one/zerotier-one - - - - ../../../usr/sbin/zerotier-one
+L+ /var/lib/zerotier-one/zerotier-one.te - - - - /usr/share/zerotier-one/zerotier-one.te
 EOL
 
 # libreoffice
@@ -449,6 +452,9 @@ if [ "$MATRIX_TYPE" == "desktop" ]; then
   # docker
   dnf5 config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
   dnf5 install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
+  cat >/usr/lib/sysusers.d/docker.conf << EOL
+g docker 400 -
+EOL
 
   # .net sdk
   dnf5 install -y dotnet-sdk-10.0
@@ -504,6 +510,7 @@ if [ "$MATRIX_TYPE" == "desktop" ]; then
 fi
 
 dnf5 clean all
+rm -rf /run/dnf
 
 # enable countme again
 rm /etc/dnf/repos.override.d/99-disable-countme.repo
