@@ -328,7 +328,9 @@ if [ "$MATRIX_FEDORA_EDITION" == "kinoite" ]; then
   # pyside6 and kde python bindings
   dnf5 install -y python3-pyside6 python3-kf6-kcoreaddons python3-kf6-kguiaddons python3-kf6-knotifications python3-kf6-kunitconversion python3-kf6-kwidgetsaddons python3-kf6-kxmlgui python3-kf6-kstatusnotifieritem
 fi
+dnf5 config-manager setopt terra.enabled=1
 dnf5 install -y python3-mpv
+dnf5 config-manager setopt terra.enabled=0
 
 # chrome
 dnf5 config-manager setopt google-chrome.enabled=1
